@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- OPTIMIZACIÓN SEO BÁSICA -->
+  <title>MOTOR & METAL | Taller de Ingeniería & Restauración Automotriz</title>
+  <meta name="description" content="Taller corporativo de alta ingeniería automotriz. Especialistas en restauración de autos clásicos, tuning de precisión y mantenimiento de flotas en México.">
+  <meta name="keywords" content="taller mecanico, restauracion de autos, tuning, mantenimiento de flotas, diagnostico computarizado">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / SEO Social -->
+  <meta property="og:title" content="MOTOR & METAL | Ingeniería Automotriz Premium">
+  <meta property="og:description" content="Restauración artesanal, tuning de alto rendimiento y mantenimiento corporativo.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --amarillo-industrial: #FFCC00;
+      --amarillo-glow: rgba(255, 204, 0, 0.25);
+      --negro-carbon: #0E0F12;
+      --gris-tarjeta: rgba(22, 25, 33, 0.7);
+      --gris-border: rgba(255, 255, 255, 0.08);
+      --texto-blanco: #F3F4F6;
+      --texto-mutado: #A0A5B1;
+      --radius-pill: 50px;
+      --radius-card: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--negro-carbon);
+      color: var(--texto-blanco);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(255, 204, 0, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 60%, rgba(255, 254, 245, 0.03) 0%, transparent 40%);
+    }
+
+    h1, h2, h3, .brand-logo, .btn-pill {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* BANNER SUPERIOR DE IMPACTO */
+    .top-bar {
+      background: var(--amarillo-industrial);
+      color: #000000;
+      padding: 10px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .top-bar a {
+      color: #000000;
+      text-decoration: underline;
+    }
+
+    /* HEADER FLOTANTE (5 SECCIONES DE NAVEGACIÓN) */
+    nav.main-nav {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 15, 18, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--gris-border);
+    }
+
+    .brand-logo {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+
+    .brand-logo span {
+      color: var(--amarillo-industrial);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 8px 28px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gris-border);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--texto-mutado);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--amarillo-industrial);
+    }
+
+    .btn-pill {
+      background: var(--amarillo-industrial);
+      color: #000000 !important;
+      padding: 12px 26px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: 0 10px 25px var(--amarillo-glow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-transform: uppercase;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px var(--amarillo-glow);
+    }
+
+    /* HERO SECTION ORGÁNICA */
+    .hero {
+      padding: 90px 20px 70px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .badge-glow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--amarillo-industrial);
+      background: rgba(255, 204, 0, 0.08);
+      border: 1px solid rgba(255, 204, 0, 0.25);
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .hero-text h1 span {
+      color: var(--amarillo-industrial);
+    }
+
+    .hero-text p {
+      color: var(--texto-mutado);
+      font-size: 1.1rem;
+      margin-bottom: 36px;
+      max-width: 520px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 30px;
+      margin-top: 30px;
+      border-top: 1px solid var(--gris-border);
+      padding-top: 24px;
+    }
+
+    .stat-item h4 {
+      font-size: 1.8rem;
+      color: var(--amarillo-industrial);
+      font-weight: 700;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .stat-item p {
+      font-size: 0.8rem;
+      color: var(--texto-mutado);
+      margin: 0;
+    }
+
+    /* TARJETA FLOTANTE CON SOMBRA AMARILLA */
+    .hero-visual {
+      position: relative;
+    }
+
+    .glass-card-main {
+      background: var(--gris-tarjeta);
+      border: 1px solid var(--gris-border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-image-inner {
+      width: 100%;
+      height: 420px;
+      border-radius: 16px;
+      background: url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+    }
+
+    /* NOSOTROS */
+    .about-section {
+      padding: 70px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .glass-container {
+      background: var(--gris-tarjeta);
+      border: 1px solid var(--gris-border);
+      border-radius: var(--radius-card);
+      padding: 50px;
+      backdrop-filter: blur(20px);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+    }
+
+    .about-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+
+    .about-box p {
+      color: var(--texto-mutado);
+      font-size: 0.95rem;
+    }
+
+    /* SERVICIOS */
+    .services-section {
+      padding: 90px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: var(--texto-mutado);
+      font-size: 1rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card-floating {
+      background: var(--gris-tarjeta);
+      border: 1px solid var(--gris-border);
+      border-radius: var(--radius-card);
+      padding: 40px;
+      backdrop-filter: blur(15px);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .service-card-floating:hover {
+      transform: translateY(-8px);
+      border-color: var(--amarillo-industrial);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px var(--amarillo-glow);
+    }
+
+    .service-number {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--amarillo-industrial);
+      margin-bottom: 16px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .service-card-floating h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .service-card-floating p {
+      color: var(--texto-mutado);
+      font-size: 0.95rem;
+    }
+
+    /* UBICACIÓN Y MAPA INTERACTIVO */
+    .location-section {
+      padding: 90px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .map-wrapper {
+      background: var(--gris-tarjeta);
+      border: 1px solid var(--gris-border);
+      border-radius: var(--radius-card);
+      padding: 30px;
+      backdrop-filter: blur(20px);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .location-details h3 {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .location-details p {
+      color: var(--texto-mutado);
+      margin-bottom: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+      color: var(--texto-blanco);
+      font-size: 0.95rem;
+    }
+
+    .contact-item span {
+      color: var(--amarillo-industrial);
+      font-weight: 700;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 350px;
+      border-radius: 16px;
+      border: 1px solid var(--gris-border);
+      overflow: hidden;
+    }
+
+    /* CONTACTO Y COTIZACIÓN */
+    .contact-section {
+      padding: 90px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .form-glass {
+      background: var(--gris-tarjeta);
+      border: 1px solid var(--gris-border);
+      border-radius: var(--radius-card);
+      padding: 50px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group-full {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--texto-mutado);
+      text-transform: uppercase;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(14, 15, 18, 0.8);
+      border: 1px solid var(--gris-border);
+      border-radius: 12px;
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--amarillo-industrial);
+      box-shadow: 0 0 15px var(--amarillo-glow);
+    }
+
+    .btn-submit-pill {
+      width: 100%;
+      background: var(--amarillo-industrial);
+      color: #000000;
+      border: none;
+      padding: 16px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 10px;
+      text-transform: uppercase;
+      box-shadow: 0 10px 25px var(--amarillo-glow);
+      transition: all 0.3s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .btn-submit-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px var(--amarillo-glow);
+    }
+
+    footer {
+      padding: 40px 5%;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--texto-mutado);
+      border-top: 1px solid var(--gris-border);
+      background: rgba(14, 15, 18, 0.95);
+    }
+
+    .footer-emails {
+      margin-bottom: 16px;
+    }
+
+    .footer-emails a {
+      color: var(--amarillo-industrial);
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .map-wrapper, .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-group-full {
+        grid-column: span 1;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE IMPACTO CON SERVICIO COMPUTARIZADO -->
+  <div class="top-bar">
+    <div>⚙️ DIAGNÓSTICO COMPUTARIZADO GRATUITO EN TU PRIMERA VISITA</div>
+    <div>✉️ <a href="mailto:contacto@motormetal.com.mx">contacto@motormetal.com.mx</a> | 📞 +52 (55) 8765-4321</div>
+  </div>
+
+  <!-- HEADER Y NAVEGACIÓN (5 SECCIONES) -->
+  <nav class="main-nav" id="inicio">
+    <div class="brand-logo">MOTOR <span>& METAL</span></div>
+    
+    <div class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+
+    <a href="#contacto" class="btn-pill">Cotizar Proyecto</a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="badge-glow">
+        Taller de Ingeniería & Perfomance
+      </div>
+      <h1>Ingeniería de alta <span>precisión automotriz.</span></h1>
+      <p>Especialistas en restauración de clásicos, modificación de alto rendimiento y mantenimiento preventivo para vehículos de alta gama.</p>
+      
+      <div style="display: flex; gap: 16px; align-items: center;">
+        <a href="#contacto" class="btn-pill">Agendar Evaluación</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <h4>+15</h4>
+          <p>Años de experiencia</p>
+        </div>
+        <div class="stat-item">
+          <h4>1,200+</h4>
+          <p>Autos entregados</p>
+        </div>
+        <div class="stat-item">
+          <h4>100%</h4>
+          <p>Garantía por escrito</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="glass-card-main">
+        <div class="hero-image-inner"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros" class="about-section">
+    <div class="glass-container">
+      <div class="about-box">
+        <h3>+15 Años de Excelencia</h3>
+        <p>Fundados con la visión de llevar la ingeniería automotriz artesanal al estándar corporativo más exigente.</p>
+      </div>
+      <div class="about-box">
+        <h3>Garantía Certificada</h3>
+        <p>Cada vehículo que sale de nuestras instalaciones cuenta con respaldo por escrito y telemetría de prueba.</p>
+      </div>
+      <div class="about-box">
+        <h3>Infraestructura 360°</h3>
+        <p>Más de 1,500 m² equipados con la más alta tecnología en diagnóstico y herramientas de grado industrial.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="services-section">
+    <div class="section-title">
+      <h2>Nuestras Soluciones Corporativas</h2>
+      <p>Servicios integrales para particulares y flotas empresariales.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card-floating">
+        <div class="service-number">01 //</div>
+        <h3>Restauración Integral</h3>
+        <p>Devolvemos el esplendor original a vehículos clásicos mediante hojalatería artesanal, pintura de horno y reconstrucción de motores.</p>
+      </div>
+
+      <div class="service-card-floating">
+        <div class="service-number">02 //</div>
+        <h3>Tuning & Performance</h3>
+        <p>Optimización de computadoras (ECU), instalación de sistemas de escape deportivos, suspensión de alto desempeño y frenos cerámicos.</p>
+      </div>
+
+      <div class="service-card-floating">
+        <div class="service-number">03 //</div>
+        <h3>Mantenimiento a Flotas</h3>
+        <p>Planes de servicio corporativo para empresas con atención prioritaria, refacciones originales y facturación centralizada.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN Y MAPA INTERACTIVO -->
+  <section id="ubicacion" class="location-section">
+    <div class="section-title">
+      <h2>Ubicación del Taller</h2>
+      <p>Visita nuestro centro especializado o agenda una inspección.</p>
+    </div>
+
+    <div class="map-wrapper">
+      <div class="location-details">
+        <h3>Visita Nuestras Instalaciones</h3>
+        <p>Instalaciones preparadas para recibir vehículos de alta gama con máxima seguridad.</p>
+        
+        <div class="contact-item">
+          <span>📍 Dirección:</span> Av. Industrial #405, Zona Industrial, CDMX.
+        </div>
+        <div class="contact-item">
+          <span>✉️ Email Corporativo:</span> soporte@motormetal.com.mx
+        </div>
+        <div class="contact-item">
+          <span>🕒 Horarios:</span> Lun - Vie: 8:00 AM - 7:00 PM | Sáb: 8:00 AM - 2:00 PM
+        </div>
+      </div>
+
+      <!-- MAPA INTERACTIVO -->
+      <div class="map-frame">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.539597285516!2d-99.16521422402123!3d19.432607740004908!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f8d4e5f782ad%3A0xf67027c7310df0e1!2sEl%20%C3%81ngel%20de%20la%20Independencia!5e0!3m2!1ses-419!2smx!4v1710000000000!5m2!1es-419!2smx" 
+          width="100%" 
+          height="100%" 
+          style="border:0; filter: invert(90%) hue-rotate(180deg);" 
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="contact-section">
+    <div class="form-glass">
+      <div style="text-align: center; margin-bottom: 30px;">
+        <h2 style="text-transform: uppercase;">Agendar Evaluación o Cotización</h2>
+        <p style="color: var(--texto-mutado); font-size: 0.95rem;">Respuesta garantizada el mismo día hábil.</p>
+      </div>
+
+      <form onsubmit="event.preventDefault(); alert('¡Cita registrada! Nos comunicaremos contigo a la brevedad.');">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nombre Completo</label>
+            <input type="text" placeholder="Ej. Roberto Gómez" required>
+          </div>
+
+          <div class="form-group">
+            <label>Correo Electrónico</label>
+            <input type="email" placeholder="roberto@empresa.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>Teléfono de Contacto</label>
+            <input type="tel" placeholder="+52 55 1234 5678" required>
+          </div>
+
+          <div class="form-group">
+            <label>Servicio Requerido</label>
+            <select required>
+              <option value="">Seleccionar Opción</option>
+              <option value="restauracion">Restauración Completa</option>
+              <option value="performance">Tuning & Performance</option>
+              <option value="mantenimiento">Mantenimiento General</option>
+              <option value="flotas">Atención a Flotas Corporativas</option>
+            </select>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label>Vehículo (Año / Marca / Modelo) y Detalles</label>
+            <textarea rows="4" placeholder="Ej. 1969 Ford Mustang - Requiere reparación de motor y hojalatería..." required></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit-pill">Enviar Solicitud</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-emails">
+      Contacto: <a href="mailto:info@motormetal.com.mx">info@motormetal.com.mx</a> | 
+      Ventas: <a href="mailto:cotizaciones@motormetal.com.mx">cotizaciones@motormetal.com.mx</a>
+    </div>
+    <p>© 2026 MOTOR & METAL PERFORMANCE S.A. DE C.V. | TODOS LOS DERECHOS RESERVADOS. SITIO OPTIMIZADO PARA SEO.</p>
+  </footer>
+
+  <script>
+    // Bloqueo de inspección
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) || (e.ctrlKey && e.keyCode === 85)) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>

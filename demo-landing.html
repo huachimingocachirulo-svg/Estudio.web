@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cacao & Barro | Chocolatería & Café de Origen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --rosa-mexicano: #E6007E;
+      --barro: #C85A32;
+      --verde-nopal: #1D5C42;
+      --bg-hueso: #FBF8F3;
+      --bg-card: #FFFFFF;
+      --text-oscuro: #1A1818;
+      --text-muted: #5C5552;
+      --border-color: #1A1818;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important; /* Cero bordes redondeados */
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-hueso);
+      color: var(--text-oscuro);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* BARRA SUPERIOR CON IDENTIDAD */
+    .top-bar {
+      background: var(--rosa-mexicano);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* HEADER */
+    nav.main-nav {
+      height: 70px;
+      border-bottom: 3px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      background: var(--bg-hueso);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-logo {
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+      color: var(--text-oscuro);
+      text-transform: uppercase;
+    }
+
+    .brand-logo span {
+      color: var(--barro);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-oscuro);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--rosa-mexicano);
+    }
+
+    .btn-cta {
+      background: var(--verde-nopal);
+      color: #FFFFFF !important;
+      padding: 10px 20px;
+      font-weight: 700;
+      border: 2px solid var(--border-color);
+      box-shadow: 3px 3px 0px var(--border-color);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .btn-cta:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--border-color);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 70px 20px 50px;
+      text-align: center;
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--rosa-mexicano);
+      background: #FFFFFF;
+      border: 2px solid var(--border-color);
+      padding: 6px 16px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      box-shadow: 3px 3px 0px var(--border-color);
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      color: var(--text-oscuro);
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      color: var(--barro);
+      background: linear-gradient(180deg, transparent 65%, rgba(230, 0, 126, 0.2) 65%);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 40px;
+      font-weight: 500;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 50px;
+    }
+
+    .btn-main {
+      background: var(--rosa-mexicano);
+      color: #FFFFFF;
+      padding: 16px 32px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      border: 2px solid var(--border-color);
+      box-shadow: 4px 4px 0px var(--border-color);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .btn-main:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--border-color);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--text-oscuro);
+      border: 2px solid var(--border-color);
+      padding: 16px 32px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 4px 4px 0px var(--border-color);
+    }
+
+    /* GALERÍA / BANNER VISUAL */
+    .hero-image {
+      width: 100%;
+      height: 420px;
+      background: url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      border: 3px solid var(--border-color);
+      box-shadow: 8px 8px 0px var(--border-color);
+    }
+
+    /* FEATURES */
+    .features {
+      padding: 80px 20px;
+      background: #FFFFFF;
+      border-top: 3px solid var(--border-color);
+      border-bottom: 3px solid var(--border-color);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--bg-hueso);
+      padding: 32px;
+      border: 2px solid var(--border-color);
+      box-shadow: 4px 4px 0px var(--border-color);
+    }
+
+    .feature-icon {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      color: var(--barro);
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* PRODUCTOS HIGHLIGHT */
+    .products {
+      padding: 80px 20px;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .product-card {
+      border: 3px solid var(--border-color);
+      background: #FFFFFF;
+      box-shadow: 6px 6px 0px var(--border-color);
+    }
+
+    .product-img {
+      height: 230px;
+      background-size: cover;
+      background-position: center;
+      border-bottom: 3px solid var(--border-color);
+    }
+
+    .product-info {
+      padding: 24px;
+    }
+
+    .product-info h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .product-info p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border-color);
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--rosa-mexicano);
+    }
+
+    /* FORMULARIO DE CONVERSIÓN */
+    .lead-section {
+      padding: 80px 20px;
+      background: var(--barro);
+      border-top: 3px solid var(--border-color);
+    }
+
+    .form-container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: var(--bg-hueso);
+      border: 3px solid var(--border-color);
+      padding: 40px;
+      box-shadow: 8px 8px 0px var(--border-color);
+    }
+
+    .form-container h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .form-container p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 28px;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border-color);
+      font-size: 0.95rem;
+      outline: none;
+      font-family: inherit;
+      background: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .form-group input:focus {
+      background: #FFF;
+      box-shadow: 3px 3px 0px var(--rosa-mexicano);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--rosa-mexicano);
+      color: #FFFFFF;
+      border: 2px solid var(--border-color);
+      padding: 16px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 4px 4px 0px var(--border-color);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .btn-submit:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--border-color);
+    }
+
+    footer {
+      padding: 30px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-oscuro);
+      background: var(--bg-hueso);
+      border-top: 3px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">🇲🇽 Envíos gratis a todo México en pedidos mayores a $599 MXN</div>
+
+  <!-- NAV -->
+  <nav class="main-nav">
+    <div class="brand-logo">🍫 Cacao <span>& Barro</span></div>
+    <div class="nav-links">
+      <a href="#origen">Origen</a>
+      <a href="#productos">Productos</a>
+      <a href="#contacto" class="btn-cta">Probar Muestra</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="badge">Tradicíon Artesanal de Oaxaca</span>
+    <h1>El alma de nuestra tierra <span>en cada mordida.</span></h1>
+    <p>Cacao de molienda en piedra y café de sombra. Hecho a mano por maestros artesanos sin conservadores ni saborizantes artificiales.</p>
+    
+    <div class="hero-buttons">
+      <a href="#contacto" class="btn-main">Pedir Kit Degustación</a>
+      <a href="#origen" class="btn-secondary">Nuestra Historia</a>
+    </div>
+
+    <div class="hero-image"></div>
+  </section>
+
+  <!-- VENTAJAS / FEATURES -->
+  <section id="origen" class="features">
+    <div class="section-title">
+      <h2>Hecho con Orgullo y Tradición</h2>
+      <p>Procesos ancestrales respetando los tiempos de la tierra.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🗿</div>
+        <h3>Molienda de Metate</h3>
+        <p>Conservamos la textura rústica e intensa del cacao tradicional mexicano.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🌿</div>
+        <h3>Ingredientes 100% Naturales</h3>
+        <p>Mezclado únicamente con canela de raja, almendras tostadas y azúcar mascabado.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Comercio Justo</h3>
+        <p>Compramos directamente a familias agricultoras de las regiones del Istmo y la Sierra Sur.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS DESTACADOS -->
+  <section id="productos" class="products">
+    <div class="section-title">
+      <h2>Nuestras Especialidades</h2>
+      <p>Recetas tradicionales con el toque moderno de la casa.</p>
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="product-info">
+          <h3>Chocolate de Mesa al 70%</h3>
+          <p>Tablillas artesanales con canela y almendra para preparar con agua o leche.</p>
+          <div class="product-footer">
+            <span class="price">$195 MXN / 400g</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="product-info">
+          <h3>Café de Olla Concentrado</h3>
+          <p>Grano arábica infusionado con piloncillo de caña, clavo y cáscara de naranja.</p>
+          <div class="product-footer">
+            <span class="price">$240 MXN / 500g</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO DE CONVERSIÓN -->
+  <section id="contacto" class="lead-section">
+    <div class="form-container">
+      <h3>¿Tienes Restaurante o Cafetería?</h3>
+      <p>Solicita un catálogo para mayoristas y recibe una caja de degustación sin costo.</p>
+
+      <form onsubmit="event.preventDefault(); alert('¡Órale! Recibimos tus datos. Te contactamos en breve por WhatsApp.');">
+        <div class="form-group">
+          <label>Nombre Completo</label>
+          <input type="text" placeholder="Ej. Mateo Villalobos" required>
+        </div>
+        <div class="form-group">
+          <label>Nombre de tu Negocio</label>
+          <input type="text" placeholder="Ej. Café El Portal" required>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp / Teléfono</label>
+          <input type="tel" placeholder="+52 55 1234 5678" required>
+        </div>
+        <button type="submit" class="btn-submit">Solicitar Caja Demo</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 CACAO & BARRO S.A. DE C.V. | HECHO CON CORAZÓN EN MÉXICO
+  </footer>
+
+  <script>
+    // Bloqueo de inspección
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) || (e.ctrlKey && e.keyCode === 85)) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- OPTIMIZACIÓN SEO BÁSICA -->
+  <title>AURA & BOTANICA | Plantas de Colección & Estilo Orgánico</title>
+  <meta name="description" content="Tienda botánica online. Encuentra plantas exóticas, macetas artesanales y accesorios de jardinería con envío seguro a todo México 24/7.">
+  <meta name="keywords" content="plantas online, botanica, macetas artesanales, jardinera interior, mercado pago, stripe">
+  <meta name="robots" content="index, follow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --verde-salvia: #2D5A44;
+      --verde-suave: rgba(45, 90, 68, 0.08);
+      --dorado-tierra: #C59B27;
+      --bg-claro: #F9F8F3;
+      --blanco-cristal: rgba(255, 255, 255, 0.75);
+      --border-organico: rgba(45, 90, 68, 0.12);
+      --texto-principal: #1C2826;
+      --texto-mutado: #60726B;
+      --radius-pill: 50px;
+      --radius-card: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      background-color: var(--bg-claro);
+      color: var(--texto-principal);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 10% 15%, rgba(45, 90, 68, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 90% 60%, rgba(197, 155, 39, 0.06) 0%, transparent 35%);
+    }
+
+    h1, h2, h3, .brand-logo { font-family: 'Cormorant Garamond', serif; }
+
+    /* BARRA SUPERIOR */
+    .top-bar {
+      background: #EFECE6;
+      border-bottom: 1px solid var(--border-organico);
+      color: var(--texto-mutado);
+      padding: 10px 5%;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar strong { color: var(--verde-salvia); }
+
+    /* NAVEGACIÓN COMPLETA */
+    nav.main-nav {
+      height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(249, 248, 243, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-organico);
+    }
+
+    .brand-logo { font-size: 2rem; letter-spacing: 0.02em; color: var(--verde-salvia); font-weight: 600; }
+    .brand-logo span { color: var(--dorado-tierra); font-style: italic; }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 10px 30px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-organico);
+    }
+    .nav-links a { text-decoration: none; color: var(--texto-principal); font-weight: 500; font-size: 0.9rem; transition: 0.3s; }
+    .nav-links a:hover { color: var(--verde-salvia); }
+
+    .cart-btn {
+      background: var(--verde-salvia);
+      color: #FFF;
+      border: none;
+      padding: 12px 26px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(45, 90, 68, 0.2);
+      transition: all 0.3s;
+    }
+    .cart-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(45, 90, 68, 0.3); }
+
+    .cart-badge {
+      background: var(--dorado-tierra);
+      color: #FFF;
+      border-radius: 50%;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 70px 20px 40px;
+      text-align: center;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .hero h1 { font-size: 3.8rem; line-height: 1.08; margin-bottom: 18px; color: var(--verde-salvia); }
+    .hero h1 span { color: var(--dorado-tierra); font-style: italic; }
+    .hero p { color: var(--texto-mutado); font-size: 1.1rem; }
+
+    /* CATÁLOGO AMPLIADO DE PRODUCTOS */
+    .catalog-section { max-width: 1250px; margin: 30px auto 80px; padding: 0 20px; }
+    
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background: var(--blanco-cristal);
+      border: 1px solid var(--border-organico);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .product-card:hover { transform: translateY(-6px); border-color: var(--verde-salvia); box-shadow: 0 15px 35px rgba(45, 90, 68, 0.1); }
+
+    .product-img {
+      width: 100%;
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+
+    .product-title { font-size: 1.35rem; margin-bottom: 6px; color: var(--verde-salvia); }
+    .product-desc { color: var(--texto-mutado); font-size: 0.85rem; margin-bottom: 14px; flex-grow: 1; }
+    .product-price { color: var(--dorado-tierra); font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; }
+
+    .btn-add {
+      width: 100%;
+      background: var(--verde-salvia);
+      color: #FFF;
+      border: none;
+      padding: 12px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: all 0.3s;
+    }
+    .btn-add:hover { background: #224433; }
+
+    /* DRAWER DEL CARRITO FLOTANTE */
+    .cart-drawer {
+      position: fixed;
+      top: 0; right: -420px;
+      width: 400px; height: 100vh;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(25px);
+      border-left: 1px solid var(--border-organico);
+      z-index: 200;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -15px 0 40px rgba(0,0,0,0.1);
+    }
+    .cart-drawer.open { right: 0; }
+
+    .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .cart-header h3 { font-size: 1.8rem; color: var(--verde-salvia); }
+    
+    .cart-items-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FFF;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border-organico);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .btn-remove {
+      background: rgba(220, 53, 69, 0.1);
+      color: #DC3545;
+      border: 1px solid rgba(220, 53, 69, 0.2);
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .btn-remove:hover { background: rgba(220, 53, 69, 0.2); }
+
+    .cart-footer { margin-top: 20px; border-top: 1px solid var(--border-organico); padding-top: 20px; }
+
+    /* SECCIÓN DE CAPACITACIÓN AUTOGESTIONABLE */
+    .admin-info-section {
+      max-width: 1250px;
+      margin: 40px auto 100px;
+      padding: 0 20px;
+    }
+    .admin-card {
+      background: #FFF;
+      border: 1px solid var(--border-organico);
+      border-radius: var(--radius-card);
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    footer {
+      padding: 40px 5%;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--texto-mutado);
+      border-top: 1px solid var(--border-organico);
+      background: #EFECE6;
+    }
+
+    @media (max-width: 900px) {
+      .admin-card { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .cart-drawer { width: 100%; right: -100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <div class="top-bar">
+    <div>🪴 <strong>Envíos Gratis</strong> en compras mayores a $1,200 MXN</div>
+    <div>Atención personalizada: <strong>hola@aurabotanica.mx</strong></div>
+  </div>
+
+  <!-- NAVEGACIÓN COMPLETA -->
+  <nav class="main-nav">
+    <div class="brand-logo">AURA <span>& Botanica</span></div>
+    
+    <div class="nav-links">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#capacitacion">Panel Autogestionable</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+
+    <button class="cart-btn" onclick="toggleCart()">
+      🛍️ Carrito <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Naturaleza viva para <span>espacios con vida.</span></h1>
+    <p>Plantas de colección curadas a mano, macetas artesanales y accesorios botánicos de diseño.</p>
+  </section>
+
+  <!-- CATÁLOGO AMPLIADO (6 PRODUCTOS) -->
+  <section id="catalogo" class="catalog-section">
+    <div class="products-grid">
+      
+      <!-- ITEM 1 -->
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=800&q=80');"></div>
+        <div class="product-title">Monstera Thai Constellation</div>
+        <div class="product-desc">Edición exótica variegada en maceta de cerámica blanca artesanal.</div>
+        <div class="product-price">$1,450 MXN</div>
+        <button class="btn-add" onclick="addToCart('Monstera Thai Constellation', 1450)">Añadir al Carrito</button>
+      </div>
+
+      <!-- ITEM 2 -->
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=800&q=80');"></div>
+        <div class="product-title">Ficus Lyrata XL</div>
+        <div class="product-desc">Planta purificadora ideal para interiores luminosos y salas principales.</div>
+        <div class="product-price">$1,890 MXN</div>
+        <button class="btn-add" onclick="addToCart('Ficus Lyrata XL', 1890)">Añadir al Carrito</button>
+      </div>
+
+      <!-- ITEM 3 -->
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80');"></div>
+        <div class="product-title">Vela Botánica Sándalo & Higo</div>
+        <div class="product-desc">Cera 100% de soya vertida en envase de cristal reutilizable.</div>
+        <div class="product-price">$480 MXN</div>
+        <button class="btn-add" onclick="addToCart('Vela Sándalo & Higo', 480)">Añadir al Carrito</button>
+      </div>
+
+      <!-- ITEM 4 -->
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1512428813834-c702c7702b78?auto=format&fit=crop&w=800&q=80');"></div>
+        <div class="product-title">Calathea Orbifolia</div>
+        <div class="product-desc">Hojas anchas con patrones geométricos naturales. Pet Friendly.</div>
+        <div class="product-price">$620 MXN</div>
+        <button class="btn-add" onclick="addToCart('Calathea Orbifolia', 620)">Añadir al Carrito</button>
+      </div>
+
+      <!-- ITEM 5 -->
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&w=800&q=80');"></div>
+        <div class="product-title">Kit Regadera de Latón</div>
+        <div class="product-desc">Diseño nórdico de latón pulido con pulverizador de rocío fino.</div>
+        <div class="product-price">$890 MXN</div>
+        <button class="btn-add" onclick="addToCart('Kit Regadera Latón', 890)">Añadir al Carrito</button>
+      </div>
+
+      <!-- ITEM 6 -->
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80');"></div>
+        <div class="product-title">Sansevieria Trifasciata</div>
+        <div class="product-desc">Extremadamente resistente y perfecta para quienes inician en la botánica.</div>
+        <div class="product-price">$450 MXN</div>
+        <button class="btn-add" onclick="addToCart('Sansevieria Trifasciata', 450)">Añadir al Carrito</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MÓDULO DE INVENTARIO Y CAPACITACIÓN -->
+  <section id="capacitacion" class="admin-info-section">
+    <div class="admin-card">
+      <div>
+        <h2 style="font-size: 2.2rem; margin-bottom: 12px; color: var(--verde-salvia);">Plataforma 100% Autogestionable</h2>
+        <p style="color: var(--texto-mutado); font-size: 0.95rem; margin-bottom: 16px;">
+          Toma el control absoluto de tu negocio sin depender de programadores. Sube inventario, cambia precios y gestiona pedidos fácilmente.
+        </p>
+        <ul style="color: var(--texto-principal); font-size: 0.9rem; padding-left: 20px; line-height: 1.8;">
+          <li><strong>Capacitación incluida:</strong> Videotutoriales y guía paso a paso.</li>
+          <li><strong>Panel intuitivo:</strong> Sube fotos y productos desde tu celular.</li>
+          <li><strong>Alertas de inventario:</strong> Notificaciones automáticas de stock bajo.</li>
+        </ul>
+      </div>
+      <div style="background: var(--bg-claro); padding: 24px; border-radius: 16px; border: 1px solid var(--border-organico);">
+        <h3 style="font-size: 1.3rem; margin-bottom: 10px; color: var(--verde-salvia);">Checkout & Pasarelas Integradas:</h3>
+        <p style="color: var(--texto-mutado); font-size: 0.85rem; margin-bottom: 15px;">Tus clientes compran directo y seguro las 24 horas:</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <span style="background: #FFF; border: 1px solid var(--border-organico); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">💳 Stripe (Tarjetas)</span>
+          <span style="background: #FFF; border: 1px solid var(--border-organico); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">🤝 Mercado Pago</span>
+          <span style="background: #FFF; border: 1px solid var(--border-organico); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">🏪 Pago en OXXO</span>
+          <span style="background: #FFF; border: 1px solid var(--border-organico); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">⚡ Transferencia SPEI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARRITO FLOTANTE DINÁMICO (AÑADIR / QUITAR) -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Tu Pedido</h3>
+      <button onclick="toggleCart()" style="background:none; border:none; color:var(--texto-principal); cursor:pointer; font-size:1.4rem;">✕</button>
+    </div>
+
+    <div class="cart-items-list" id="cartItems">
+      <p style="color: var(--texto-mutado); text-align: center; margin-top: 50px;">El carrito está vacío</p>
+    </div>
+
+    <div class="cart-footer">
+      <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem; margin-bottom: 16px;">
+        <span>Total:</span>
+        <span id="cartTotal" style="color: var(--dorado-tierra);">$0 MXN</span>
+      </div>
+      <button class="btn-add" onclick="alert('Redirigiendo a pasarela segura (Stripe / Mercado Pago)...')">Proceder al Checkout 🔒</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 AURA & BOTANICA S.A. DE C.V. | Plataforma E-Commerce con Pasarela de Pagos 24/7 y SEO Básico.</p>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function toggleCart() {
+      document.getElementById('cartDrawer').classList.toggle('open');
+    }
+
+    function addToCart(title, price) {
+      cart.push({ title, price, id: Date.now() });
+      updateCartUI();
+      document.getElementById('cartDrawer').classList.add('open');
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const cartItemsContainer = document.getElementById('cartItems');
+      const cartCount = document.getElementById('cartCount');
+      const cartTotal = document.getElementById('cartTotal');
+
+      cartCount.innerText = cart.length;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<p style="color: var(--texto-mutado); text-align: center; margin-top: 50px;">El carrito está vacío</p>';
+        cartTotal.innerText = '$0 MXN';
+        return;
+      }
+
+      let total = 0;
+      cartItemsContainer.innerHTML = '';
+      
+      cart.forEach(item => {
+        total += item.price;
+        const itemEl = document.createElement('div');
+        itemEl.className = 'cart-item';
+        itemEl.innerHTML = `
+          <div>
+            <div style="font-weight:600; font-size:0.95rem; color: var(--verde-salvia);">${item.title}</div>
+            <div style="color:var(--dorado-tierra); font-size:0.85rem; font-weight:700;">$${item.price.toLocaleString()} MXN</div>
+          </div>
+          <button class="btn-remove" onclick="removeFromCart(${item.id})">Quitar</button>
+        `;
+        cartItemsContainer.appendChild(itemEl);
+      });
+
+      cartTotal.innerText = `$${total.toLocaleString()} MXN`;
+    }
+  </script>
+  <script>
+  // Deshabilitar clic derecho
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+  });
+
+  // Deshabilitar atajos de inspección (F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U)
+  document.addEventListener('keydown', function(e) {
+    if (
+      e.keyCode === 123 ||
+      (e.ctrlKey && e.shiftKey && e.keyCode === 73) ||
+      (e.ctrlKey && e.shiftKey && e.keyCode === 74) ||
+      (e.ctrlKey && e.keyCode === 85)
+    ) {
+      e.preventDefault();
+    }
+  });
+</script>
+</body>
+</html>s
